@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#10253b">
+  <meta name="description" content="Change one assumption at a time. These teaching examples use synthetic data and run in your browser.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Alireza Vafaei Sadr | Clinical AI Research">
+  <meta property="og:description" content="Change one assumption at a time. These teaching examples use synthetic data and run in your browser.">
+  <meta property="og:url" content="https://vafaei-ar.github.io/lab.html">
+  <meta property="og:image" content="https://vafaei-ar.github.io/profile-image.jpg">
+  <link rel="canonical" href="https://vafaei-ar.github.io/lab.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/showcase.css?v=20261123">
+
+  <title>Explore the science | Alireza Vafaei Sadr</title>
+  
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="assets/portfolio.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="mast">
+<div class="wrap">
+<a href="index.html" class="brand">
+<img src="profile-image.jpg" alt="">Alireza Vafaei Sadr</a>
+<button class="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+<nav id="navigation" aria-label="Main">
+<a href="index.html#research">Research</a>
+<a href="index.html#journey">Journey</a>
+<a href="index.html#results">Results</a>
+<a href="lab.html">Lab</a>
+<a href="index.html#publications">Publications</a>
+<a href="index.html#experience">About</a>
+<a href="index.html#contact">Contact</a>
+<a class="cv" href="Alireza-Vafaei-Sadr-CV.pdf">CV ↓</a>
+</nav></div></header>
+<main id="main">
+<section class="project-head">
+<div class="wrap">
+<span class="kicker">Interactive lab</span>
+<h1>Explore the science</h1>
+<p>Change one assumption at a time. These teaching examples use synthetic data and run in your browser.</p></div></section>
+<section class="detail">
+<div class="wrap">
+<div class="links">
+<a href="#transfer">Hospital transfer</a>
+<a href="#missing">Missing data</a>
+<a href="#energy">Emissions</a>
+<a href="index.html#journey">Imaging and astronomy</a>
+<a href="index.html#demo">Stroke check-in</a></div>
+<article class="labbox" id="transfer">
+<h2>Moving a model to another hospital</h2>
+<p>A model gives five groups risks of 10%, 25%, 40%, 55% and 70%. At Hospital B the odds of an event change by the same factor in each group. Compare the model’s predictions with the true risks in this simulation.</p>
+<label>Odds multiplier at Hospital B<input id="odds" type="range" min="0.3" max="3" step="0.1" value="2"></label>
+<label>Local outcomes available per group<input type="range" id="size" min="5" max="300" step="5" value="25"></label>
+<canvas id="plot" width="660" height="440" aria-label="Predicted risk versus true event rate by risk group"></canvas>
+<button id="adjust" aria-pressed="false">Recalibrate with local data</button>
+<output id="error" aria-live="polite"></output>
+<p>The diagonal represents perfect calibration. Recalibration estimates one common shift in log odds from a fixed synthetic sample. It preserves the ranking. Small samples can make calibration worse. The error averages absolute differences across the five groups.</p></article>
+<article class="labbox" id="missing">
+<h2>When measurements go missing</h2>
+<p>Hide some of 100 simulated measurements. Estimate each missing value using either the observed mean or a line fitted to the observed points.</p>
+<label>Values to hide<input type="range" min="5" max="85" step="5" value="35" id="loss"></label>
+<label><input type="checkbox" id="selective"> Hide the highest values first</label>
+<canvas id="scatter" width="660" height="360" aria-label="Observed measurements in teal and hidden values in pink"></canvas>
+<output id="scores"></output>
+<p>Teal points show available values. Pink points show the hidden truth. The gray line shows the mean and the blue line shows the linear fit. Both errors use only hidden values. This simplified experiment illustrates why the missingness pattern matters.</p></article>
+<article class="labbox" id="energy">
+<h2>Where does computation run?</h2>
+<p>Choose an electricity requirement and two grid intensities to compare operational emissions.</p>
+<label>Electricity use (kWh)<input id="power" type="range" min="100" max="10000" step="100" value="2000"></label>
+<label>Grid A (g CO₂e/kWh)<input id="gridA" type="range" min="0" max="1000" value="500"></label>
+<label>Grid B (g CO₂e/kWh)<input id="gridB" type="range" min="0" max="1000" value="200"></label>
+<output id="carbon"></output>
+<p>Multiply electricity use by grid intensity and divide by 1,000 to get kg CO₂e. This example excludes equipment manufacturing, networking and changes in clinical workflow.</p></article>
+<script src="assets/lab.js" defer></script>
+<p>
+<a href="index.html#research">← All research programs</a></p></div></section>    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Research and collaboration</h2>
+          <p>For research questions or potential collaboration, please contact me by email.</p>
+          <a class="contact-email" href="mailto:asadr@pennstatehealth.psu.edu">asadr@pennstatehealth.psu.edu <span aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div class="contact-profiles" aria-label="Research and professional profiles">
+          <a href="https://scholar.google.com/citations?user=HKg8ASsAAAAJ">Google Scholar <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://orcid.org/0000-0002-5733-6678">ORCID <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://github.com/vafaei-ar">GitHub <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://www.linkedin.com/in/alireza-vafaei-sadr/">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Alireza Vafaei Sadr. Personal research website.</p>
+      <p class="footer-personal">Outside research: <a href="games/snake.html">Snake</a> &middot; <a href="games/pong.html">Pong</a> &middot; <a href="shows.html">Movies &amp; shows</a></p>
+    </div>
+  </footer>
+</body>
+</html>

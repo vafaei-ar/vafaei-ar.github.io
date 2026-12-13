@@ -6,6 +6,18 @@ const root=path.resolve(__dirname,"..");
 const text=file=>fs.readFileSync(path.join(root,file),"utf8");
 const html=text("index.html");
 const data=JSON.parse(text("assets/research-results.json"));
+const embedded = html.match(/<script id="aggregates" type="application\/json">([\s\S]*?)<\/script>/);
+assert.deepEqual(JSON.parse(embedded[1]), data, "Offline chart data differs from the reference");
+for (const page of fs.readdirSync(root).filter(name => name.endsWith(".html") && name !== "shows.html")) {
+  const content = text(page);
+  for (const [, link] of content.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^[a-z]+:/i.test(link)) continue;
+    const [resource, anchor] = link.split("#");
+    const file = resource.split("?")[0] || page;
+    assert.ok(fs.existsSync(path.join(root, file)), page + " missing " + link);
+    if (anchor) assert.ok(text(file).includes('id="' + anchor + '"'), page + " broken " + link);
+  }
+}
 const js=text("assets/research.js");
 const css=text("assets/showcase.css");
 const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1]);

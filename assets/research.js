@@ -144,9 +144,7 @@
     }));
     renderCase("routine");
     try{
-      const response=await fetch("assets/research-results.json",{cache:"no-cache"});
-      if(!response.ok)throw Error("Published result data not available");
-      const payload=await response.json();
+      const payload=JSON.parse(el("aggregates").textContent);
       studies=payload.studies;
       renderSustainability();renderStrokeCarbon();renderPympute();renderMetadata();
       if(el("data-status"))el("data-status").hidden=true;

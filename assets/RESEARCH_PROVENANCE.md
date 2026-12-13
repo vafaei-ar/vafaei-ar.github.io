@@ -62,4 +62,6 @@ The website's interactive storyboard uses three manually written, fictional exam
 - .qa/download_microscopy.py and .qa/build_vera_screenshots.cjs: independent provenance and capture code
 - index.html: complete website content, citations and caveats
 
-Run a local preview with: python -m http.server 8000 (from the repository root). A local HTTP server is needed to fetch the JSON data. Do not open HTML directly as a file URL.
+## Journey and teaching materials
+
+The cover uses an AI-generated conceptual illustration. The MRI viewer samples every fourth frame of Zutroy81's public-domain teaching series https://commons.wikimedia.org/wiki/File:Head_mri_animation.gif (SHA-1 e9563287fa1e83e30d763c197bd8a1be08e7f0c1). The sky and hospital dot plots use simulated data. The lab contains independent teaching examples. The homepage embeds the chart data to support offline viewing.
